@@ -1,0 +1,40 @@
+diff --git a/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java b/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java
+index 996648c..f259adf 100644
+--- a/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java
++++ b/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModule.java
+@@ -65,9 +65,11 @@ public class WebRTCModule extends ReactContextBaseJavaModule {
+         Loggable injectableLogger = options.injectableLogger;
+         Logging.Severity loggingSeverity = options.loggingSeverity;
+         String fieldTrials = options.fieldTrials;
++        boolean disableNetworkMonitor = options.disableNetworkMonitor;
+ 
+         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(reactContext)
+                         .setFieldTrials(fieldTrials)
++                        .setEnableInternalTracer(true)
+                         .setNativeLibraryLoader(new LibraryLoader())
+                         .setInjectableLogger(injectableLogger, loggingSeverity)
+                         .createInitializationOptions());
+@@ -96,7 +98,11 @@ public class WebRTCModule extends ReactContextBaseJavaModule {
+         Log.d(TAG, "Using video encoder factory: " + encoderFactory.getClass().getCanonicalName());
+         Log.d(TAG, "Using video decoder factory: " + decoderFactory.getClass().getCanonicalName());
+ 
++        PeerConnectionFactory.Options peerConnectionFactoryOptions = new PeerConnectionFactory.Options();
++        peerConnectionFactoryOptions.disableNetworkMonitor = disableNetworkMonitor;
++
+         mFactory = PeerConnectionFactory.builder()
++                           .setOptions(peerConnectionFactoryOptions)
+                            .setAudioDeviceModule(adm)
+                            .setVideoEncoderFactory(encoderFactory)
+                            .setVideoDecoderFactory(decoderFactory)
+diff --git a/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModuleOptions.java b/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModuleOptions.java
+index 01d31d7..4395f08 100644
+--- a/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModuleOptions.java
++++ b/node_modules/react-native-webrtc/android/src/main/java/com/oney/WebRTCModule/WebRTCModuleOptions.java
+@@ -15,6 +15,7 @@ public class WebRTCModuleOptions {
+     public Loggable injectableLogger;
+     public Logging.Severity loggingSeverity;
+     public String fieldTrials;
++    public boolean disableNetworkMonitor;
+     public boolean enableMediaProjectionService;
+ 
+     public static WebRTCModuleOptions getInstance() {

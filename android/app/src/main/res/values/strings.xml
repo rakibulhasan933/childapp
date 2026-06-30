@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">childApp</string>
+    <string name="screen_capture_notification_channel">Screen capture</string>
+    <string name="screen_capture_notification_channel_description">Live screen sharing status.</string>
+    <string name="screen_capture_notification_title">Live screen sharing</string>
+    <string name="screen_capture_notification_text">Your screen is being shared.</string>
+</resources>
